@@ -91,6 +91,7 @@ EXTRA_DIST = \
 	sign_mldsa44.exp \
 	siphashx24.exp \
 	sodium_core.exp \
+	sensitive.exp \
 	sodium_utils.exp \
 	sodium_utils2.exp \
 	sodium_utils3.exp \
@@ -199,6 +200,7 @@ DISTCLEANFILES = \
 	sign_mldsa44.res \
 	siphashx24.res \
 	sodium_core.res \
+	sensitive.res \
 	sodium_utils.res \
 	sodium_utils2.res \
 	sodium_utils3.res \
@@ -303,6 +305,8 @@ TESTS_TARGETS = \
 	sign2 \
 	sign_mldsa44 \
 	sodium_core \
+	sensitive \
+	sensitive_perf \
 	sodium_utils \
 	sodium_version \
 	stream \
@@ -590,6 +594,12 @@ siphashx24_LDADD          = $(TESTS_LDADD)
 
 sodium_core_SOURCE        = cmptest.h sodium_core.c
 sodium_core_LDADD         = $(TESTS_LDADD)
+
+sensitive_SOURCE          = cmptest.h sensitive.c
+sensitive_LDADD           = $(TESTS_LDADD)
+
+sensitive_perf_SOURCE     = sensitive_perf.c
+sensitive_perf_LDADD      = $(TESTS_LDADD)
 
 sodium_utils_SOURCE       = cmptest.h sodium_utils.c
 sodium_utils_LDADD        = $(TESTS_LDADD)

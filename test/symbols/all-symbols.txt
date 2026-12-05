@@ -852,11 +852,17 @@ sodium_runtime_has_sse2
 sodium_runtime_has_sse3
 sodium_runtime_has_sse41
 sodium_runtime_has_ssse3
+sodium_sensitive_register
+sodium_sensitive_state
+sodium_sensitive_unregister
 sodium_set_misuse_handler
+sodium_set_wipe_failure_handler
 sodium_stackzero
 sodium_sub
 sodium_unpad
 sodium_version_string
+sodium_wipe_failures
+sodium_wipe_sensitive
 softaes_block_decrypt
 softaes_block_decryptlast
 softaes_block_encrypt

@@ -55,6 +55,7 @@ void *alloca (size_t);
 #include "randombytes.h"
 #include "private/common.h"
 #include "utils.h"
+#include "sensitive.h"
 
 #ifndef ENOSYS
 # define ENOSYS ENXIO
@@ -673,6 +674,7 @@ sodium_allocarray(size_t count, size_t size)
 void
 sodium_free(void *ptr)
 {
+    _sodium_sensitive_purge(ptr);
     free(ptr);
 }
 #else
@@ -688,6 +690,7 @@ sodium_free(void *ptr)
     if (ptr == NULL) {
         return;
     }
+    _sodium_sensitive_purge(ptr);
     canary_ptr      = ((unsigned char *) ptr) - sizeof canary;
     unprotected_ptr = _unprotected_ptr_from_user_ptr(ptr);
     base_ptr        = unprotected_ptr - page_size * 2U;

@@ -144,6 +144,8 @@ libsodium_la_SOURCES = \
 	sodium/codecs.c \
 	sodium/core.c \
 	sodium/runtime.c \
+	sodium/sensitive.c \
+	sodium/sensitive.h \
 	sodium/utils.c \
 	sodium/version.c
 

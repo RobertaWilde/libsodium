@@ -156,6 +156,77 @@ void *sodium_allocarray(size_t count, size_t size) __attribute__((malloc));
 SODIUM_EXPORT
 void sodium_free(void *ptr);
 
+/*
+ * Sensitivity levels used when tracking secret-bearing buffers.
+ * Higher levels describe more valuable material; they are recorded in the
+ * sensitive-buffer registry and reported if a zeroization ever fails.
+ */
+#define SODIUM_SENSITIVITY_TRANSIENT 0
+#define SODIUM_SENSITIVITY_SESSION   1
+#define SODIUM_SENSITIVITY_KEY       2
+#define SODIUM_SENSITIVITY_MASTER    3
+#define SODIUM_SENSITIVITY_ROOT      4
+
+typedef enum sodium_wipe_state {
+    SODIUM_WIPE_PENDING = 0,
+    SODIUM_WIPE_VERIFIED = 1,
+    SODIUM_WIPE_FAILED = 2
+} sodium_wipe_state;
+
+typedef struct sodium_sensitive_info {
+    void                *pnt;
+    size_t               len;
+    int                  sensitivity;
+    sodium_wipe_state    state;
+} sodium_sensitive_info;
+
+/*
+ * Record [pnt, pnt + len) as a sensitive buffer. Registered buffers are
+ * deterministically zeroized, with the result verified, when sodium_free()
+ * releases them. Existing records can be updated by registering the same
+ * pointer again. Returns 0 on success, -1 on error.
+ */
+SODIUM_EXPORT
+int sodium_sensitive_register(void *const pnt, const size_t len,
+                              const int sensitivity);
+
+/*
+ * Remove a buffer from the sensitive-buffer registry without zeroizing it.
+ * Returns 0 on success, -1 if the pointer was not registered.
+ */
+SODIUM_EXPORT
+int sodium_sensitive_unregister(void *const pnt);
+
+/*
+ * Deterministically zeroize [pnt, pnt + len), verify that every byte was
+ * cleared and update the registry state of the buffer. The zeroization uses
+ * volatile stores and a compiler memory barrier, so it cannot be optimized
+ * away. Returns 0 when the zeroized buffer was verified, -1 otherwise.
+ */
+SODIUM_EXPORT
+int sodium_wipe_sensitive(void *const pnt, const size_t len);
+
+/*
+ * Fill info with the registry entry associated with pnt.
+ * Returns 0 on success, -1 if the pointer was not registered.
+ */
+SODIUM_EXPORT
+int sodium_sensitive_state(const void *const pnt,
+                           sodium_sensitive_info *const info);
+
+/*
+ * Install a handler invoked every time a verified zeroization fails, after
+ * the failure counter has been incremented. The handler must not call back
+ * into the sensitive-buffer registry. Pass NULL to restore the default.
+ */
+SODIUM_EXPORT
+int sodium_set_wipe_failure_handler(void (*handler)(
+    const sodium_sensitive_info *info));
+
+/* Store the total number of failed verified zeroizations in *count. */
+SODIUM_EXPORT
+int sodium_wipe_failures(unsigned long long *const count);
+
 SODIUM_EXPORT
 int sodium_mprotect_noaccess(void *ptr) __attribute__((nonnull));
 
