@@ -37,6 +37,7 @@ SODIUM_EXPORT = \
 	sodium/crypto_kem_mlkem768.h \
 	sodium/crypto_kem_xwing.h \
 	sodium/crypto_kx.h \
+	sodium/crypto_nonce.h \
 	sodium/crypto_onetimeauth.h \
 	sodium/crypto_onetimeauth_poly1305.h \
 	sodium/crypto_pwhash.h \

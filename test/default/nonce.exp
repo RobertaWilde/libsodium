@@ -1,0 +1,8 @@
+sequential nonces unique and contiguous
+exhaustion returns ENOSPC without wrapping
+rotation resets the counter and tag, forget returns ENOENT
+unknown key returns ENOENT, zero limit returns EINVAL
+table full returns ENOSPC and slots are reclaimed
+concurrent allocations are unique and cover 1..1000000
+1000000 allocations stay under the 200 ms performance limit
+--- SUCCESS ---

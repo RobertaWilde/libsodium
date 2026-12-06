@@ -1,0 +1,17 @@
+{
+  "root": "/home/dev/feedback/uid69599",
+  "B": "/home/dev/feedback/uid69599",
+  "sha": "60f7e3166bb6006e970320ee8713fe7ffa8fc27f",
+  "wslDistro": "Ubuntu-26.04",
+  "source": {
+    "owner": "jedisct1",
+    "repo": "libsodium",
+    "sha": "60f7e3166bb6006e970320ee8713fe7ffa8fc27f"
+  },
+  "fork": {
+    "owner": "RobertaWilde",
+    "repo": "libsodium",
+    "cloneUrl": "https://github.com/RobertaWilde/libsodium.git"
+  },
+  "at": "2026-12-06T00:02:53.986Z"
+}

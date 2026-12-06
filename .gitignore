@@ -143,6 +143,7 @@ test/default/kem_xwing
 test/default/kx
 test/default/metamorphic
 test/default/misuse
+test/default/nonce
 test/default/onetimeauth
 test/default/onetimeauth2
 test/default/onetimeauth7

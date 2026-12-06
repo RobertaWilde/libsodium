@@ -405,6 +405,13 @@ crypto_kx_seed_keypair
 crypto_kx_seedbytes
 crypto_kx_server_session_keys
 crypto_kx_sessionkeybytes
+crypto_nonce_forget
+crypto_nonce_keybytes
+crypto_nonce_keygen
+crypto_nonce_next
+crypto_nonce_noncebytes
+crypto_nonce_register
+crypto_nonce_tablesize
 crypto_onetimeauth
 crypto_onetimeauth_bytes
 crypto_onetimeauth_final

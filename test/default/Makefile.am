@@ -61,6 +61,7 @@ EXTRA_DIST = \
 	kx.exp \
 	metamorphic.exp \
 	misuse.exp \
+	nonce.exp \
 	onetimeauth.exp \
 	onetimeauth2.exp \
 	onetimeauth7.exp \
@@ -169,6 +170,7 @@ DISTCLEANFILES = \
 	kx.res \
 	metamorphic.res \
 	misuse.res \
+	nonce.res \
 	onetimeauth.res \
 	onetimeauth2.res \
 	onetimeauth7.res \
@@ -278,6 +280,7 @@ TESTS_TARGETS = \
 	kx \
 	metamorphic \
 	misuse \
+	nonce \
 	onetimeauth \
 	onetimeauth2 \
 	onetimeauth7 \
@@ -500,6 +503,9 @@ metamorphic_LDADD         = $(TESTS_LDADD)
 
 misuse_SOURCE             = cmptest.h misuse.c
 misuse_LDADD              = $(TESTS_LDADD)
+
+nonce_SOURCE              = cmptest.h nonce.c
+nonce_LDADD               = $(TESTS_LDADD)
 
 onetimeauth_SOURCE        = cmptest.h onetimeauth.c
 onetimeauth_LDADD         = $(TESTS_LDADD)
