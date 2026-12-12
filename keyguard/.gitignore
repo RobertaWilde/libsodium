@@ -1,0 +1,10 @@
+/test_basic
+/test_zeroize
+/test_crash
+/test_threads
+/test_leak
+/bench
+/soak
+/keyguard.o
+/build/
+*.o

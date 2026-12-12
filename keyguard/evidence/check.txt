@@ -1,0 +1,22 @@
+== test_basic ==
+test_basic OK: roundtrip, authentication, lifetime, hardening
+== test_zeroize ==
+test_zeroize OK: no raw key in live process memory or disk
+== test_crash ==
+test_crash OK: SIGKILL leaves encrypted store, modes and recovery
+== test_threads ==
+test_threads OK: 12 threads x 24 iterations, race-free
+== test_leak ==
+test_leak OK: 168 hourly rotations over 7 compressed days, no memory or disk leakage
+== soak quick ==
+soak OK: cycles=128 duration_limit=0.00s
+== bench quick smoke ==
+keyguard overhead benchmark
+libsodium=1.0.18 rounds=2 quick=1 budget=0.00
+case        baseline_ms    keyguard_ms      ratio
+64B               0.420          0.419      0.998
+1KiB              0.605          0.628      1.037
+64KiB             2.605          2.692      1.033
+1MiB             10.930         10.721      0.981
+worst_ratio=1.037 budget=0.00 MEASURED
+KEYGUARD_CHECK_OK

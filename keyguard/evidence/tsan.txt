@@ -1,0 +1,33 @@
+make clean
+make[1]: Entering directory '/home/dev/feedback/uid82193/keyguard'
+rm -f keyguard.o test_basic test_zeroize test_crash test_threads test_leak bench soak
+rm -rf /home/dev/feedback/uid82193/keyguard/build
+make[1]: Leaving directory '/home/dev/feedback/uid82193/keyguard'
+make all EXTRA_CFLAGS='-fsanitize=thread -fno-omit-frame-pointer' \
+           EXTRA_LDFLAGS='-fsanitize=thread'
+make[1]: Entering directory '/home/dev/feedback/uid82193/keyguard'
+sed -e 's/@VERSION@/1.0.18-compat/' \
+    -e 's/@SODIUM_LIBRARY_VERSION_MAJOR@/1/' \
+    -e 's/@SODIUM_LIBRARY_VERSION_MINOR@/0/' \
+    -e 's/@SODIUM_LIBRARY_MINIMAL_DEF@//' \
+    /home/dev/feedback/uid82193/keyguard/../src/libsodium/include/sodium/version.h.in > /home/dev/feedback/uid82193/keyguard/build/include/sodium/version.h
+cc -O2 -g -std=c11 -D_GNU_SOURCE -Wall -Wextra -Wpedantic -Wshadow -pthread -I/home/dev/feedback/uid82193/keyguard/build/include -I/home/dev/feedback/uid82193/keyguard/../src/libsodium/include -I/home/dev/feedback/uid82193/keyguard/../src/libsodium/include/sodium -I/home/dev/feedback/uid82193/keyguard -Itests -fsanitize=thread -fno-omit-frame-pointer -c -o keyguard.o keyguard.c
+cc -O2 -g -std=c11 -D_GNU_SOURCE -Wall -Wextra -Wpedantic -Wshadow -pthread -I/home/dev/feedback/uid82193/keyguard/build/include -I/home/dev/feedback/uid82193/keyguard/../src/libsodium/include -I/home/dev/feedback/uid82193/keyguard/../src/libsodium/include/sodium -I/home/dev/feedback/uid82193/keyguard -Itests -fsanitize=thread -fno-omit-frame-pointer -o test_basic tests/test_basic.c keyguard.o -pthread -fsanitize=thread \
+    -l:libsodium.so.23
+cc -O2 -g -std=c11 -D_GNU_SOURCE -Wall -Wextra -Wpedantic -Wshadow -pthread -I/home/dev/feedback/uid82193/keyguard/build/include -I/home/dev/feedback/uid82193/keyguard/../src/libsodium/include -I/home/dev/feedback/uid82193/keyguard/../src/libsodium/include/sodium -I/home/dev/feedback/uid82193/keyguard -Itests -fsanitize=thread -fno-omit-frame-pointer -o test_zeroize tests/test_zeroize.c keyguard.o -pthread -fsanitize=thread \
+    -l:libsodium.so.23
+cc -O2 -g -std=c11 -D_GNU_SOURCE -Wall -Wextra -Wpedantic -Wshadow -pthread -I/home/dev/feedback/uid82193/keyguard/build/include -I/home/dev/feedback/uid82193/keyguard/../src/libsodium/include -I/home/dev/feedback/uid82193/keyguard/../src/libsodium/include/sodium -I/home/dev/feedback/uid82193/keyguard -Itests -fsanitize=thread -fno-omit-frame-pointer -o test_crash tests/test_crash.c keyguard.o -pthread -fsanitize=thread \
+    -l:libsodium.so.23
+cc -O2 -g -std=c11 -D_GNU_SOURCE -Wall -Wextra -Wpedantic -Wshadow -pthread -I/home/dev/feedback/uid82193/keyguard/build/include -I/home/dev/feedback/uid82193/keyguard/../src/libsodium/include -I/home/dev/feedback/uid82193/keyguard/../src/libsodium/include/sodium -I/home/dev/feedback/uid82193/keyguard -Itests -fsanitize=thread -fno-omit-frame-pointer -o test_threads tests/test_threads.c keyguard.o -pthread -fsanitize=thread \
+    -l:libsodium.so.23
+cc -O2 -g -std=c11 -D_GNU_SOURCE -Wall -Wextra -Wpedantic -Wshadow -pthread -I/home/dev/feedback/uid82193/keyguard/build/include -I/home/dev/feedback/uid82193/keyguard/../src/libsodium/include -I/home/dev/feedback/uid82193/keyguard/../src/libsodium/include/sodium -I/home/dev/feedback/uid82193/keyguard -Itests -fsanitize=thread -fno-omit-frame-pointer -o test_leak tests/test_leak.c keyguard.o -pthread -fsanitize=thread \
+    -l:libsodium.so.23
+cc -O2 -g -std=c11 -D_GNU_SOURCE -Wall -Wextra -Wpedantic -Wshadow -pthread -I/home/dev/feedback/uid82193/keyguard/build/include -I/home/dev/feedback/uid82193/keyguard/../src/libsodium/include -I/home/dev/feedback/uid82193/keyguard/../src/libsodium/include/sodium -I/home/dev/feedback/uid82193/keyguard -Itests -fsanitize=thread -fno-omit-frame-pointer -o bench bench.c keyguard.o -pthread -fsanitize=thread \
+    -l:libsodium.so.23
+cc -O2 -g -std=c11 -D_GNU_SOURCE -Wall -Wextra -Wpedantic -Wshadow -pthread -I/home/dev/feedback/uid82193/keyguard/build/include -I/home/dev/feedback/uid82193/keyguard/../src/libsodium/include -I/home/dev/feedback/uid82193/keyguard/../src/libsodium/include/sodium -I/home/dev/feedback/uid82193/keyguard -Itests -fsanitize=thread -fno-omit-frame-pointer -o soak soak.c keyguard.o -pthread -fsanitize=thread \
+    -l:libsodium.so.23
+make[1]: Leaving directory '/home/dev/feedback/uid82193/keyguard'
+TSAN_OPTIONS=halt_on_error=1:second_deadlock_stack=1 ./test_basic
+test_basic OK: roundtrip, authentication, lifetime, hardening
+TSAN_OPTIONS=halt_on_error=1:second_deadlock_stack=1 ./test_threads
+test_threads OK: 12 threads x 24 iterations, race-free

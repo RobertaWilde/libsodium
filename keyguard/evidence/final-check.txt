@@ -1,0 +1,42 @@
+sed -e 's/@VERSION@/1.0.18-compat/' \
+    -e 's/@SODIUM_LIBRARY_VERSION_MAJOR@/1/' \
+    -e 's/@SODIUM_LIBRARY_VERSION_MINOR@/0/' \
+    -e 's/@SODIUM_LIBRARY_MINIMAL_DEF@//' \
+    /home/dev/feedback/uid82193/keyguard/../src/libsodium/include/sodium/version.h.in > /home/dev/feedback/uid82193/keyguard/build/include/sodium/version.h
+cc -O2 -g -std=c11 -D_GNU_SOURCE -Wall -Wextra -Wpedantic -Wshadow -pthread -I/home/dev/feedback/uid82193/keyguard/build/include -I/home/dev/feedback/uid82193/keyguard/../src/libsodium/include -I/home/dev/feedback/uid82193/keyguard/../src/libsodium/include/sodium -I/home/dev/feedback/uid82193/keyguard -Itests  -c -o keyguard.o keyguard.c
+cc -O2 -g -std=c11 -D_GNU_SOURCE -Wall -Wextra -Wpedantic -Wshadow -pthread -I/home/dev/feedback/uid82193/keyguard/build/include -I/home/dev/feedback/uid82193/keyguard/../src/libsodium/include -I/home/dev/feedback/uid82193/keyguard/../src/libsodium/include/sodium -I/home/dev/feedback/uid82193/keyguard -Itests  -o test_basic tests/test_basic.c keyguard.o -pthread  \
+    -l:libsodium.so.23
+cc -O2 -g -std=c11 -D_GNU_SOURCE -Wall -Wextra -Wpedantic -Wshadow -pthread -I/home/dev/feedback/uid82193/keyguard/build/include -I/home/dev/feedback/uid82193/keyguard/../src/libsodium/include -I/home/dev/feedback/uid82193/keyguard/../src/libsodium/include/sodium -I/home/dev/feedback/uid82193/keyguard -Itests  -o test_zeroize tests/test_zeroize.c keyguard.o -pthread  \
+    -l:libsodium.so.23
+cc -O2 -g -std=c11 -D_GNU_SOURCE -Wall -Wextra -Wpedantic -Wshadow -pthread -I/home/dev/feedback/uid82193/keyguard/build/include -I/home/dev/feedback/uid82193/keyguard/../src/libsodium/include -I/home/dev/feedback/uid82193/keyguard/../src/libsodium/include/sodium -I/home/dev/feedback/uid82193/keyguard -Itests  -o test_crash tests/test_crash.c keyguard.o -pthread  \
+    -l:libsodium.so.23
+cc -O2 -g -std=c11 -D_GNU_SOURCE -Wall -Wextra -Wpedantic -Wshadow -pthread -I/home/dev/feedback/uid82193/keyguard/build/include -I/home/dev/feedback/uid82193/keyguard/../src/libsodium/include -I/home/dev/feedback/uid82193/keyguard/../src/libsodium/include/sodium -I/home/dev/feedback/uid82193/keyguard -Itests  -o test_threads tests/test_threads.c keyguard.o -pthread  \
+    -l:libsodium.so.23
+cc -O2 -g -std=c11 -D_GNU_SOURCE -Wall -Wextra -Wpedantic -Wshadow -pthread -I/home/dev/feedback/uid82193/keyguard/build/include -I/home/dev/feedback/uid82193/keyguard/../src/libsodium/include -I/home/dev/feedback/uid82193/keyguard/../src/libsodium/include/sodium -I/home/dev/feedback/uid82193/keyguard -Itests  -o test_leak tests/test_leak.c keyguard.o -pthread  \
+    -l:libsodium.so.23
+cc -O2 -g -std=c11 -D_GNU_SOURCE -Wall -Wextra -Wpedantic -Wshadow -pthread -I/home/dev/feedback/uid82193/keyguard/build/include -I/home/dev/feedback/uid82193/keyguard/../src/libsodium/include -I/home/dev/feedback/uid82193/keyguard/../src/libsodium/include/sodium -I/home/dev/feedback/uid82193/keyguard -Itests  -o bench bench.c keyguard.o -pthread  \
+    -l:libsodium.so.23
+cc -O2 -g -std=c11 -D_GNU_SOURCE -Wall -Wextra -Wpedantic -Wshadow -pthread -I/home/dev/feedback/uid82193/keyguard/build/include -I/home/dev/feedback/uid82193/keyguard/../src/libsodium/include -I/home/dev/feedback/uid82193/keyguard/../src/libsodium/include/sodium -I/home/dev/feedback/uid82193/keyguard -Itests  -o soak soak.c keyguard.o -pthread  \
+    -l:libsodium.so.23
+== test_basic ==
+test_basic OK: roundtrip, authentication, lifetime, hardening
+== test_zeroize ==
+test_zeroize OK: no raw key in live process memory or disk
+== test_crash ==
+test_crash OK: SIGKILL leaves encrypted store, modes and recovery
+== test_threads ==
+test_threads OK: 12 threads x 24 iterations, race-free
+== test_leak ==
+test_leak OK: 168 hourly rotations over 7 compressed days, no memory or disk leakage
+== soak quick ==
+soak OK: cycles=128 duration_limit=0.00s
+== bench quick smoke ==
+keyguard overhead benchmark
+libsodium=1.0.18 rounds=2 quick=1 budget=0.00
+case        baseline_ms    keyguard_ms      ratio
+64B               0.578          0.590      1.020
+1KiB              0.751          0.763      1.016
+64KiB             3.115          3.202      1.028
+1MiB             13.072         12.429      0.951
+worst_ratio=1.028 budget=0.00 MEASURED
+KEYGUARD_CHECK_OK

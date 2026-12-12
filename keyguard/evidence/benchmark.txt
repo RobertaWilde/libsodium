@@ -1,0 +1,8 @@
+keyguard overhead benchmark
+libsodium=1.0.18 rounds=9 quick=0 budget=1.20
+case        baseline_ms    keyguard_ms      ratio
+64B               3.343          3.356      1.004
+1KiB              3.170          3.173      1.001
+64KiB            21.008         21.185      1.008
+1MiB             42.677         42.544      0.997
+worst_ratio=1.008 budget=1.20 PASS

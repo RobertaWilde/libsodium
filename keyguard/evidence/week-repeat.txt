@@ -1,0 +1,5 @@
+week-run=01 test_leak OK: 168 hourly rotations over 7 compressed days, no memory or disk leakage
+week-run=02 test_leak OK: 168 hourly rotations over 7 compressed days, no memory or disk leakage
+week-run=03 test_leak OK: 168 hourly rotations over 7 compressed days, no memory or disk leakage
+week-run=04 test_leak OK: 168 hourly rotations over 7 compressed days, no memory or disk leakage
+week-run=05 test_leak OK: 168 hourly rotations over 7 compressed days, no memory or disk leakage
